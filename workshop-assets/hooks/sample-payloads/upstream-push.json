@@ -1,0 +1,11 @@
+{
+  "hook_event_name": "PreToolUse",
+  "turn_id": "DEMO-TURN-004",
+  "tool_name": "Bash",
+  "tool_use_id": "DEMO-TOOL-004",
+  "cwd": "<PROJECT_ROOT>",
+  "tool_input": {
+    "command": "git push upstream main"
+  },
+  "workshop_note": "정책 입력 예시이며 Push를 실제 실행하지 않습니다."
+}

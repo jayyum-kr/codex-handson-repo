@@ -1,0 +1,33 @@
+{
+  "name": "beauty-commerce-health-lab",
+  "private": true,
+  "version": "1.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "tsc -b && vite build",
+    "incident:trigger": "node scripts/trigger-incident.mjs",
+    "incident:reset": "node scripts/reset-incident.mjs",
+    "hook:test": "node scripts/verify-hook-practice.mjs",
+    "hook:phase": "node scripts/set-hook-phase.mjs",
+    "package:validate": "node scripts/validate-package.mjs",
+    "package:zip": "node scripts/create-participant-zip.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.0.5",
+    "vite": "8.2.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

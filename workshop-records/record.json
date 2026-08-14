@@ -1,0 +1,18 @@
+{
+  "iteration": 0,
+  "review": {
+    "findings": []
+  },
+  "repair": {
+    "files_changed": [],
+    "summary": ""
+  },
+  "validation": {
+    "overall_passed": false,
+    "cases": [],
+    "remaining_delta": [
+      "Complete Review, approved Repair, and execution-based Validate."
+    ]
+  },
+  "stop_reason": "human_review_required"
+}
