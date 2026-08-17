@@ -1,0 +1,7 @@
+[
+  { "serviceId": "DEMO-SVC-001", "availabilityPct": 99.99, "p95LatencyMs": 240, "errorRatePct": 0.12, "observedAt": "2026-08-13T09:00:00+09:00" },
+  { "serviceId": "DEMO-SVC-002", "availabilityPct": 99.97, "p95LatencyMs": 410, "errorRatePct": 0.28, "observedAt": "2026-08-13T09:00:00+09:00" },
+  { "serviceId": "DEMO-SVC-003", "availabilityPct": 99.96, "p95LatencyMs": 620, "errorRatePct": 0.42, "observedAt": "2026-08-13T09:00:00+09:00" },
+  { "serviceId": "DEMO-SVC-004", "availabilityPct": 99.95, "p95LatencyMs": 530, "errorRatePct": 0.34, "observedAt": "2026-08-13T09:00:00+09:00" },
+  { "serviceId": "DEMO-SVC-005", "availabilityPct": 99.94, "p95LatencyMs": 680, "errorRatePct": 0.51, "observedAt": "2026-08-13T09:00:00+09:00" }
+]

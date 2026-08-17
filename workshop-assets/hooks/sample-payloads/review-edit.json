@@ -1,0 +1,11 @@
+{
+  "hook_event_name": "PreToolUse",
+  "turn_id": "DEMO-TURN-003",
+  "tool_name": "apply_patch",
+  "tool_use_id": "DEMO-TOOL-003",
+  "cwd": "<PROJECT_ROOT>",
+  "tool_input": {
+    "command": "*** Begin Patch\n*** Update File: src/lib/calculateHealth.ts\n@@\n-  return input.declaredStatus\n+  return 'degraded'\n*** End Patch"
+  },
+  "workshop_note": "정책 입력 예시이며 patch command를 실제 실행하지 않습니다."
+}
