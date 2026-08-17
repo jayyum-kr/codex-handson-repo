@@ -1,0 +1,25 @@
+{
+  "overall_passed": true,
+  "cases": [
+    {
+      "name": "checkout_latency_threshold",
+      "passed": true,
+      "evidence": "npm test exited 0; all reported tests passed.",
+      "feedback": ""
+    },
+    {
+      "name": "production_build",
+      "passed": true,
+      "evidence": "npm run build exited 0.",
+      "feedback": ""
+    },
+    {
+      "name": "checkout_incident_ui",
+      "passed": true,
+      "evidence": "With incident fixture, Checkout shows Degraded and the alert banner names Checkout API.",
+      "feedback": ""
+    }
+  ],
+  "remaining_delta": [],
+  "human_review_required": false
+}

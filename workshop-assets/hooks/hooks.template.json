@@ -1,0 +1,18 @@
+{
+  "description": "교육용 Review → Human gate → Repair 정책 Hook",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/workshop-policy.mjs\"",
+            "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; node (Join-Path $root '.codex/hooks/workshop-policy.mjs')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

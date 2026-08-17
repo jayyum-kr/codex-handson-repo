@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "issue_type": "health_logic",
+      "severity": "high",
+      "file": "src/lib/calculateHealth.ts",
+      "line": "calculateHealth return statement",
+      "evidence": "calculateHealth returns declaredStatus while DEMO-SVC-003 has p95LatencyMs 1460 and latencyThresholdMs 800.",
+      "description": "Observed latency is not part of health calculation, so the dashboard contradicts its synthetic metric.",
+      "suggested_fix_direction": "Check explicit down first, validate required observed values, then use strict greater-than threshold comparisons."
+    }
+  ],
+  "proposed_validation": [
+    "npm test",
+    "npm run build",
+    "Verify Checkout status and Incident banner with the incident fixture",
+    "Review Changes or git diff against the starter state"
+  ],
+  "human_review_required": true
+}

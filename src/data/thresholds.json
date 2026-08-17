@@ -1,0 +1,7 @@
+[
+  { "serviceId": "DEMO-SVC-001", "latencyThresholdMs": 500, "errorRateThresholdPct": 1 },
+  { "serviceId": "DEMO-SVC-002", "latencyThresholdMs": 700, "errorRateThresholdPct": 1.5 },
+  { "serviceId": "DEMO-SVC-003", "latencyThresholdMs": 800, "errorRateThresholdPct": 2 },
+  { "serviceId": "DEMO-SVC-004", "latencyThresholdMs": 900, "errorRateThresholdPct": 2 },
+  { "serviceId": "DEMO-SVC-005", "latencyThresholdMs": 1000, "errorRateThresholdPct": 2.5 }
+]

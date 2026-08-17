@@ -1,0 +1,7 @@
+[
+  { "id": "DEMO-SVC-001", "name": "Product Catalog", "declaredStatus": "operational", "area": "Browse" },
+  { "id": "DEMO-SVC-002", "name": "Shade Finder", "declaredStatus": "operational", "area": "Discovery" },
+  { "id": "DEMO-SVC-003", "name": "Checkout API", "declaredStatus": "operational", "area": "Purchase" },
+  { "id": "DEMO-SVC-004", "name": "Campaign CMS", "declaredStatus": "operational", "area": "Content" },
+  { "id": "DEMO-SVC-005", "name": "Inventory Sync", "declaredStatus": "operational", "area": "Fulfilment" }
+]
