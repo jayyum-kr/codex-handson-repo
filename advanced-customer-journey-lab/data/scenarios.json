@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "syntheticOnly": true,
+  "durationSeconds": 3600,
+  "intervalSeconds": 1,
+  "defaultSeed": 20260817,
+  "startObservedAt": "2026-08-17T00:00:00.000Z",
+  "serviceOrder": [
+    "campaignCMS",
+    "webTraffic",
+    "storefront",
+    "productCatalog",
+    "shadeFinder",
+    "checkoutAPI",
+    "paymentAPI",
+    "inventoryReservation"
+  ],
+  "thresholds": {
+    "campaignCMS": { "p95LatencyMs": 450, "errorRatePct": 1 },
+    "webTraffic": { "p95LatencyMs": 600, "errorRatePct": 1.5 },
+    "storefront": { "p95LatencyMs": 700, "errorRatePct": 1.5 },
+    "productCatalog": { "p95LatencyMs": 500, "errorRatePct": 1 },
+    "shadeFinder": { "p95LatencyMs": 700, "errorRatePct": 1.5 },
+    "checkoutAPI": { "p95LatencyMs": 800, "errorRatePct": 2 },
+    "paymentAPI": { "p95LatencyMs": 900, "errorRatePct": 2 },
+    "inventoryReservation": { "p95LatencyMs": 1000, "errorRatePct": 2.5 }
+  },
+  "baseline": {
+    "id": "DEMO-SCENARIO-HEALTHY",
+    "labelKo": "정상 캠페인 트래픽",
+    "descriptionKo": "합성 캠페인 유입이 증가하지만 모든 서비스가 임계치 안에서 처리되는 기준선입니다."
+  },
+  "scenarios": [
+    {
+      "id": "DEMO-INC-CHECKOUT-HOLD",
+      "slug": "checkout-hold",
+      "labelKo": "Checkout 포화와 재고 홀드 누적",
+      "rootCauseService": "checkoutAPI",
+      "affectedServices": ["paymentAPI", "inventoryReservation"],
+      "startSecond": 900,
+      "peakStartSecond": 1020,
+      "peakEndSecond": 1379,
+      "recoveryStartSecond": 1380,
+      "recoveryEndSecond": 1679,
+      "recoveredFromSecond": 1680,
+      "triggerKo": "캠페인 유입 급증과 고객 재시도를 Checkout API가 탄력적으로 흡수하지 못합니다.",
+      "symptomKo": "결제 승인 결과가 timeout/unknown 상태가 되고, 보상 release가 늦어져 stale inventory hold가 누적됩니다.",
+      "recoveryKo": "Checkout 동시성 제한과 idempotency 처리, 결제 결과 reconciliation, reservation TTL/release가 정상화됩니다."
+    },
+    {
+      "id": "DEMO-INC-SHADE-FANOUT",
+      "slug": "shade-fanout",
+      "labelKo": "Shade Finder retry/fan-out 증폭",
+      "rootCauseService": "shadeFinder",
+      "affectedServices": ["productCatalog"],
+      "startSecond": 900,
+      "peakStartSecond": 1020,
+      "peakEndSecond": 1379,
+      "recoveryStartSecond": 1380,
+      "recoveryEndSecond": 1679,
+      "recoveredFromSecond": 1680,
+      "triggerKo": "개인화 요청의 retry가 요청당 Product Catalog 조회 fan-out을 반복하면서 DB 부하를 증폭합니다.",
+      "symptomKo": "Shade Finder queue/retry와 Product Catalog DB pool/p95가 함께 상승하고 추천 완료와 장바구니 전환이 감소합니다.",
+      "recoveryKo": "retry budget, request coalescing, 결과 cache와 fan-out 제한이 적용되어 두 서비스가 임계치 안으로 복귀합니다."
+    }
+  ]
+}
